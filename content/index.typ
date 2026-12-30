@@ -2,7 +2,7 @@
 
 #show: page.with(title: "Nathan LeRoy")
 
-#header("Nathan LeRoy", subtitle: "Research Engineer @ Qdrant")
+#header("Nathan LeRoy", subtitle: "Machine Learning Engineer @ TensorBio")
 
 Building and learning about tools for AI, research, and developer workflows.
 
@@ -14,7 +14,7 @@ Building and learning about tools for AI, research, and developer workflows.
 ]
 
 == Projects
-- #link("https://github.com/qdrant-labs/supernova")[Supernova: billion-scale embedding generation, loading, and benchmarking toolkit]
+- #link("https://github.com/qdrant-labs/supernova")[Supernova: billion-scale embedding generation, loading, and benchmarking toolkit] (#link("https://arxiv.org/abs/2612.37646v1")[preprint])
 - #link("https://github.com/databio/gtars")[gtars: high-performance genomic interval analysis in Rust]
 - #link("https://github.com/databio/geniml")[Atacformer: a transformer-based embedding model for scATAC-seq data]
 - #link("https://github.com/nleroy917/optipyzer")[Optipyzer: Multi-species codon optimization]
