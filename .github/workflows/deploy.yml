@@ -16,7 +16,7 @@ concurrency:
 
 jobs:
   build:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04-arm
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -24,11 +24,27 @@ jobs:
       - name: Setup Typst
         uses: typst-community/setup-typst@v4
 
+      - name: Get typsy revision
+        id: typsy
+        run: |
+          sha=$(git ls-remote https://github.com/nleroy917/typsy.git HEAD | cut -f1)
+          test -n "$sha"
+          echo "sha=$sha" >> "$GITHUB_OUTPUT"
+
+      - name: Cache typsy
+        id: cache
+        uses: actions/cache@v4
+        with:
+          path: ~/.cargo/bin/typsy
+          key: typsy-${{ runner.os }}-${{ runner.arch }}-${{ steps.typsy.outputs.sha }}
+
       - name: Setup Rust
+        if: steps.cache.outputs.cache-hit != 'true'
         uses: dtolnay/rust-toolchain@stable
 
       - name: Install typsy
-        run: cargo install --git https://github.com/nleroy917/typsy.git
+        if: steps.cache.outputs.cache-hit != 'true'
+        run: cargo install --git https://github.com/nleroy917/typsy.git --rev ${{ steps.typsy.outputs.sha }}
 
       - name: Build site
         run: typsy build
@@ -45,7 +61,7 @@ jobs:
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04-arm
     needs: build
     steps:
       - name: Deploy to GitHub Pages
